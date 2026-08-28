@@ -1,5 +1,6 @@
 import numpy as np
 from prices import prices
+from units import fcc
 
 CUTS = {
     "lpg": 90, "virgin_lsr": 180, "virgin_heavy": 380, "kero": 480,
@@ -73,5 +74,19 @@ def get_margin(crude: Crude, prices: dict[str, float]) -> dict[str, float]:
 
     return revenue - (prices[f"crude_{crude.name.lower()}".replace(" ", "_")])
 
-print(get_margin(light_sweet, prices))
-print(get_margin(heavy_sour, prices))
+fcc_test = fcc(
+    name = "FCC",
+    capacity = 100000,
+    feed_rate = 100000,
+    yields = {
+        "light_cat_naphtha":  (37.0,  0.28, -0.036),
+        "heavy_cat_naphtha":  (10.0,  0.07, -0.009),
+        "lpg":                (18.0,  0.55,  0.0),
+        "light_cycle_oil":    (18.0, -0.60,  0.0),
+        "main_column_bottoms":( 8.0, -0.35,  0.0),
+        },
+    severity = 77,
+    base_severity = 73
+)
+
+print(fcc_test.get_yield())
